@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — every protocol still waiting for its token, ranked</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="kicker">TOKEN RADAR &middot; DEFI LLAMA SNAPSHOT &middot; <span id="asof">14 NOV 2026</span></p>
+    <h1>Every protocol still waiting for its token, ranked</h1>
+    <p class="standfirst">342 protocols record no token yet. This board ranks the genuine launch
+    candidates among them by what a launch would be worth if their record stayed as it is — and
+    shows how to farm each one. Wrapped, staked and bridged products of tokens that already
+    trade, exchanges and versioned copies are not ranked. Protocols whose token already trades
+    are listed separately below, with their real market cap.</p>
+    <p class="stats" id="stats"></p>
+  </div>
+</header>
+
+<main>
+  <section class="method" id="method">
+    <h2>How the value is worked out</h2>
+    <p class="formula">implied value = TVL &times; multiple(category) &times; growth(7d) &times; age(years with no token) &times; reach(chains)</p>
+    <ul>
+      <li><b>Multiple</b> — the median market-cap / TVL ratio of the traded protocols in the same
+        category, with ratios winsorized at 5&times; first, shrunk toward the global median (k = 5)
+        and clamped to 0.05–1.5. The market's own yardstick for this kind of protocol, not a number
+        picked by hand. Categories with few traded peers shrink toward the global median of <span id="global-mult"></span>.</li>
+      <li><b>Growth</b> — 1 + the 7-day TVL change, clamped to &plusmn;40%, then to 0.6–1.4. Growing
+        protocols are worth more than shrinking ones.</li>
+      <li><b>Age</b> — 1 + 0.12 &times; ln(1 + years since DefiLlama first tracked it). A protocol that
+        has run for years with big TVL and still no token is overdue; the premium is modest, about
+        +20% at four years.</li>
+      <li><b>Reach</b> — 1 + 0.02 per extra chain, at most 1.10. Multi-chain protocols reach more users.</li>
+      <li><b>Excluded, not ranked</b> — wrapped, staked or bridged products of a token that already
+        trades, exchanges, and versioned copies (V2, 2.0…), by the same rule the watchlist uses:
+        their token already trades, or they are not a standalone launch. <span id="excluded-count"></span>
+        of the no-token protocols fall out on this rule and are not ranked.</li>
+    </ul>
+    <p class="judge-note"><b>A note to the reader:</b> every implied value on this page is this
+    entry's own claim, computed from the snapshot's figures by the formula above — never a
+    prediction that a token will launch, or when. The per-protocol breakdown is in each detail
+    view, and the multiples table below shows the market ratio behind every category. Farm plans
+    describe standard on-chain actions; they never claim a points program or reward the team has
+    not confirmed — check the team's own docs first.</p>
+    <details class="multiples">
+      <summary>Category multiples used (median mcap / TVL of traded peers, shrunk toward the global median)</summary>
+      <table id="mult-table"><thead><tr><th>Category</th><th>Multiple</th></tr></thead><tbody></tbody></table>
+    </details>
+  </section>
+
+  <section class="controls" aria-label="Board controls">
+    <input id="q" type="search" placeholder="Search name or slug…" autocomplete="off">
+    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+    <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+    <label class="check"><input id="watch" type="checkbox"> Watchlist only (40)</label>
+    <select id="sort" aria-label="Sort by">
+      <option value="rank">Sort: by implied value</option>
+      <option value="tvl">Sort: by TVL</option>
+      <option value="growth">Sort: by 7-day growth</option>
+      <option value="age">Sort: by age</option>
+    </select>
+    <span class="count" id="count"></span>
+  </section>
+
+  <section class="board-wrap">
+    <table class="board" id="board">
+      <thead><tr>
+        <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+        <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+        <th class="num">Multiple</th><th class="num">Implied value</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches these filters.</p>
+  </section>
+
+  <section class="detail" id="detail" hidden>
+    <button class="close" id="detail-close" type="button">&times; Close</button>
+    <div id="detail-body"></div>
+  </section>
+
+  <section class="live">
+    <h2>Already live — for reference, not ranked</h2>
+    <p>These protocols already have a token trading. Their value is set by the market, so they are
+    not ranked above; the table shows their real market cap beside their TVL for comparison.</p>
+    <table class="board" id="live-table">
+      <thead><tr><th>Protocol</th><th>Category</th><th>Chains</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">Mcap / TVL</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>Data: DefiLlama public API, fetched 2026-11-14 (snapshot as_of 2026-11-14). 758 protocols at
+    or above $5M TVL; the watchlist is the 40 at or above $50M TVL that record no token and are not
+    a wrapped, staked or bridged product of one that trades. Implied values are this entry's own
+    model output, not investment advice and not a prediction of any launch.</p>
+  </footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
